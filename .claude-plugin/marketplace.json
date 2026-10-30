@@ -1,0 +1,24 @@
+{
+  "name": "paivapiovesan",
+  "owner": {
+    "name": "Paiva Piovesan",
+    "email": "rodrigo@paiva.com.br",
+    "url": "https://finance.net.br"
+  },
+  "metadata": {
+    "description": "Marketplace da Paiva Piovesan — plugins do NEXT Finance & Business (SofIA).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "sofia-next-finance",
+      "source": "./plugin/sofia-next-finance",
+      "description": "SofIA — agente de IA do NEXT Finance & Business: lança, concilia e analisa a partir dos seus dados reais, com skills (painel, fechamento, cobrança, investimentos, custo de empregado, comparador de regime tributário).",
+      "version": "0.2.0",
+      "author": { "name": "Paiva Piovesan", "email": "rodrigo@paiva.com.br" },
+      "homepage": "https://finance.net.br",
+      "license": "LicenseRef-Proprietary",
+      "keywords": ["finance", "financas", "next-finance", "business", "brasil", "conciliacao", "tributario"]
+    }
+  ]
+}

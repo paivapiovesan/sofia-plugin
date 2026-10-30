@@ -1,0 +1,149 @@
+<!--
+  REFERÊNCIA de layout do infográfico "quanto custa um empregado" (skill custo-do-empregado).
+  NÃO é publicado como está — é o molde aprovado. Ao gerar, substitua o bloco DADOS e os textos.
+
+  Parâmetros de layout do Sankey (validados com o usuário):
+  - Uma FONTE à esquerda ("empresa paga"): barra central compacta (leftBarH=560), centralizada na vertical.
+  - Destinos à direita: fitas com ALTURA PROPORCIONAL CHEIA (hR = hL, NÃO encolher) abrindo em leque,
+    separadas por gap=86 → o SVG cresce em altura (viewBox calculado em runtime).
+  - Rótulos no centro de cada fita; com gap=86 a menor distância entre rótulos fica ~105px (sem sobreposição).
+  - Custo/hora NÃO vai dentro do SVG (cruzava as fitas) — fica nos stats (chips) no topo.
+  - Cores: no-bolso verde, previdência âmbar, FGTS índigo, VR teal, VA azul, saúde roxo.
+  - Alerta de consignado/folha incompleta: caixa .alert (laranja) fora do custo da empresa (opcional).
+-->
+<title>Custo do empregado</title>
+<style>
+  :root{
+    --bg:#eef1f5; --ink:#1f2b3a; --ink-2:#5b6b7e; --line:#dbe2ea;
+    --no-bolso:#1f9d6b; --vr:#17a2a2; --va:#3d8bd4; --saude:#7b6cd9;
+    --prev:#e0a21a; --fgts:#6a74c9;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#14181d; --ink:#e7edf3; --ink-2:#9fb0c2; --line:#2b333d;
+      --no-bolso:#38c489; --vr:#2fc4c4; --va:#5aa6e8; --saude:#9b8ff0;
+      --prev:#f0b73e; --fgts:#8d96e0;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14181d; --ink:#e7edf3; --ink-2:#9fb0c2; --line:#2b333d;
+    --no-bolso:#38c489; --vr:#2fc4c4; --va:#5aa6e8; --saude:#9b8ff0;
+    --prev:#f0b73e; --fgts:#8d96e0;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1000px;margin:0 auto;padding-block:30px;padding-left:16px;padding-right:16px}
+  h1{font-size:clamp(25px,4vw,38px);font-weight:820;letter-spacing:-.01em;line-height:1.03;margin:0;text-transform:uppercase}
+  .sub{color:var(--ink-2);font-size:14px;margin-top:8px}
+  .sub b{color:var(--ink)}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .stat{background:color-mix(in srgb,var(--no-bolso) 13%,transparent);border-radius:12px;padding:9px 14px}
+  .stat .l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:700}
+  .stat .v{font-size:19px;font-weight:820;color:var(--no-bolso);margin-top:1px}
+  .stat.ink{background:color-mix(in srgb,var(--ink) 9%,transparent)} .stat.ink .v{color:var(--ink)}
+  svg{display:block;width:100%;height:auto;margin-top:16px}
+  .alert{margin-top:16px;background:color-mix(in srgb,#c47a2e 13%,transparent);border:1px solid color-mix(in srgb,#c47a2e 36%,transparent);border-radius:12px;padding:12px 15px;font-size:13px;color:var(--ink);line-height:1.55}
+  .alert b{color:#b0671f}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .alert b{color:#e0a155}}
+  :root[data-theme="dark"] .alert b{color:#e0a155}
+  .foot{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:640px){.foot{grid-template-columns:1fr}}
+  .foot h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px;font-weight:700}
+  .big{font-size:25px;font-weight:820;color:var(--no-bolso)}
+  .foot p{margin:4px 0 0;font-size:13px;color:var(--ink-2)}
+  footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--ink-2);font-size:11.5px;line-height:1.7}
+</style>
+
+<div class="wrap">
+  <h1>Quanto custa a Débora?</h1>
+  <div class="sub">Paiva Piovesan • <b>Simples Nacional</b> • salário de <b>R$ 8.026,48/mês</b> • valores anuais de 2026</div>
+  <div class="sub">Escala 5 × 2 • 40h/semana • 230 dias trabalhados • 1.840 horas</div>
+  <div class="stats">
+    <div class="stat ink"><div class="l">Empresa paga/ano</div><div class="v" id="sTotal"></div></div>
+    <div class="stat ink"><div class="l">Custo por hora</div><div class="v" id="sHora"></div></div>
+    <div class="stat"><div class="l">No bolso/ano</div><div class="v" id="sBolso"></div></div>
+  </div>
+
+  <svg id="sankey" viewBox="0 0 1000 900" role="img" aria-label="Fluxo de custo anual da funcionária"></svg>
+
+  <div class="foot">
+    <div>
+      <h3>Dinheiro + benefícios</h3>
+      <div class="big" id="pacote"></div>
+      <p id="pacoteH"></p>
+      <p>VR e VA têm uso específico; não são dinheiro livre.</p>
+    </div>
+    <div>
+      <h3>Garantias da CLT</h3>
+      <p>Férias + ⅓ • 13º • descansos • FGTS<br>Previdência • horas extras • proteção rescisória</p>
+    </div>
+  </div>
+
+  <footer>
+    Premissas: regime <b>Simples Nacional</b> — INSS patronal, RAT e terceiros estão no DAS (não entram por fora, diferente do Lucro Real). VR R$ 32,94/dia × 230 (não paga nas férias); VA R$ 350/mês; plano Unimed R$ 380,57/mês (custo da empresa). FGTS 8%. Sem vale-transporte. 13º e ⅓ de férias incluídos (fator 13,33). Custo antes do efeito fiscal. Fontes: folha no NEXT Finance, INSS 2026, CLT. Valores aproximados.
+  </footer>
+</div>
+
+<script>
+  var fmt=function(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var fmt0=function(v){return "R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:0});};
+
+  // ===== DADOS (substituir por funcionário/consolidado) =====
+  var horas=1840, bolsoAnual=77206.40;
+  var flows=[
+    {nome:"No bolso da trabalhadora", v:77206.40, cor:"var(--no-bolso)", det:["R$ 41,96/h líquido • após INSS e IRRF","Inclui 13º e ⅓ de férias."]},
+    {nome:"Impostos retidos (INSS + IRRF)", v:26257.60, cor:"var(--prev)", det:["INSS R$ 12.336 • IRRF R$ 13.922","Retidos do salário; repassados."]},
+    {nome:"FGTS • saque restrito", v:8561.58, cor:"var(--fgts)", det:["Patrimônio da trabalhadora • 8%"]},
+    {nome:"Vale-refeição", v:7576.20, cor:"var(--vr)", det:["R$ 32,94/dia × 230 dias"]},
+    {nome:"Vale-alimentação", v:4200.00, cor:"var(--va)", det:["R$ 350/mês × 12"]},
+    {nome:"Plano de saúde (Unimed)", v:4566.84, cor:"var(--saude)", det:["R$ 380,57/mês • custo da empresa"]}
+  ];
+  // ==========================================================
+
+  var total=flows.reduce(function(s,f){return s+f.v;},0);
+  var W=1000,padT=24,padB=24;
+  var n=flows.length, leftBarH=560, gap=86;
+  var rightTotal=leftBarH+(n-1)*gap;
+  var H=padT+rightTotal+padB;
+  var barX=288,barW=16,ribEnd=556,labelX=576;
+  var leftBarTop=padT+(rightTotal-leftBarH)/2, barMid=leftBarTop+leftBarH/2;
+  var svg=document.getElementById("sankey");
+  var ns="http://www.w3.org/2000/svg";
+  function el(t,a){var e=document.createElementNS(ns,t);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+
+  svg.appendChild(el("rect",{x:barX,y:leftBarTop,width:barW,height:leftBarH,rx:3,fill:"var(--ink)"}));
+  var l1=el("text",{x:54,y:barMid-34,"font-size":14,"font-weight":700,fill:"var(--ink-2)","letter-spacing":".06em"});l1.textContent="EMPRESA PAGA";svg.appendChild(l1);
+  var l2=el("text",{x:54,y:barMid,"font-size":28,"font-weight":820,fill:"var(--ink)"});l2.textContent=fmt0(total);svg.appendChild(l2);
+  var l3=el("text",{x:54,y:barMid+21,"font-size":13.5,fill:"var(--ink-2)"});l3.textContent="por ano";svg.appendChild(l3);
+
+  var yL=leftBarTop, yR=padT;
+  flows.forEach(function(f,i){
+    var hL=f.v/total*leftBarH;
+    var hR=hL;
+    var yT=yL, yB=yL+hL;
+    var rT=yR, rB=yR+hR, slotC=yR+hR/2;
+    var x1=barX+barW, x2=ribEnd, cx=(x1+x2)/2;
+    var d="M"+x1+","+yT+" C"+cx+","+yT+" "+cx+","+rT+" "+x2+","+rT+
+          " L"+x2+","+rB+" C"+cx+","+rB+" "+cx+","+yB+" "+x1+","+yB+" Z";
+    svg.appendChild(el("path",{d:d,fill:f.cor,"fill-opacity":.88}));
+    svg.appendChild(el("rect",{x:x2,y:rT,width:6,height:Math.max(hR,2),fill:f.cor}));
+    var t1=el("text",{x:labelX,y:slotC-26,"font-size":13,"font-weight":700,fill:"var(--ink-2)","letter-spacing":".04em"});
+    t1.textContent=f.nome.toUpperCase();svg.appendChild(t1);
+    var t2=el("text",{x:labelX,y:slotC-2,"font-size":22,"font-weight":820,fill:f.cor});
+    t2.textContent=fmt(f.v);svg.appendChild(t2);
+    f.det.forEach(function(line,j){
+      var td=el("text",{x:labelX,y:slotC+18+j*15,"font-size":12,fill:"var(--ink-2)"});
+      td.textContent=line;svg.appendChild(td);
+    });
+    yL+=hL; yR+=hR+gap;
+  });
+
+  document.getElementById("sTotal").textContent=fmt0(total);
+  document.getElementById("sHora").textContent="R$ "+(total/horas).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById("sBolso").textContent=fmt0(bolsoAnual);
+  var vrva=flows.filter(function(f){return /vale/i.test(f.nome);}).reduce(function(s,f){return s+f.v;},0);
+  var pacote=bolsoAnual+vrva;
+  document.getElementById("pacote").textContent=fmt0(pacote)+"/ano";
+  document.getElementById("pacoteH").textContent="R$ "+(pacote/horas).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+"/h • líquido + VR + VA";
+</script>

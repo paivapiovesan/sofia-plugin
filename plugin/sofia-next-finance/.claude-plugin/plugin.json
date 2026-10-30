@@ -1,0 +1,20 @@
+{
+  "name": "sofia-next-finance",
+  "version": "0.2.0",
+  "description": "SofIA — agente de IA do NEXT Finance & Business para gestão financeira de pessoas e empresas: lança, concilia e analisa a partir dos seus dados reais.",
+  "author": {
+    "name": "Paiva Piovesan",
+    "email": "rodrigo@paiva.com.br",
+    "url": "https://finance.net.br"
+  },
+  "homepage": "https://finance.net.br",
+  "repository": "https://github.com/paivapiovesan/next-finance-mcp",
+  "license": "LicenseRef-Proprietary",
+  "keywords": ["finance", "financas", "conciliacao", "extrato", "contas-a-pagar", "next-finance", "business", "brasil"],
+  "mcpServers": {
+    "next-finance": {
+      "type": "http",
+      "url": "https://mcp.finance.net.br/mcp"
+    }
+  }
+}
