@@ -1,9 +1,11 @@
 # SofIA — plugin do NEXT Finance & Business
 
+> **English summary.** SofIA is the AI agent of [NEXT Finance & Business](https://finance.net.br), a Brazilian personal and business finance platform. This repository is a Claude plugin marketplace with one plugin, `sofia-next-finance`, which connects Claude to the hosted NEXT MCP server (`https://mcp.finance.net.br/mcp`, OAuth 2.1 — each user signs in to their own NEXT account) and ships **seven agent skills**: statement import, financial dashboard, monthly closing, overdue-receivables collection, investment performance, employee cost and tax-regime comparison. The skills and the rest of this README are written in Brazilian Portuguese, the language of the product's users.
+
 Plugin do Claude com a **SofIA**, agente de IA do [NEXT Finance & Business](https://finance.net.br). Conecta o Claude ao conector hospedado do NEXT (ferramentas de lançamentos, conciliação, documentos, contratos, propostas, investimentos, análises) e adiciona **skills** que padronizam os fluxos.
 
 - **Ferramentas:** vêm do conector hospedado `https://mcp.finance.net.br/mcp` (OAuth — cada usuário entra na própria conta NEXT e vê só os seus dados).
-- **Skills:** painel financeiro, fechamento mensal, cobrança de inadimplentes, investimentos, custo do empregado e comparador de regime tributário.
+- **Skills (7):** lançamento de extrato, painel financeiro, fechamento mensal, cobrança de inadimplentes, investimentos, custo do empregado e comparador de regime tributário — detalhes em [plugin/sofia-next-finance/README.md](plugin/sofia-next-finance/README.md).
 
 ## Instalar
 

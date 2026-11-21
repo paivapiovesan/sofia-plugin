@@ -13,7 +13,7 @@
     {
       "name": "sofia-next-finance",
       "source": "./plugin/sofia-next-finance",
-      "description": "SofIA — agente de IA do NEXT Finance & Business: lança, concilia e analisa a partir dos seus dados reais, com skills (painel, fechamento, cobrança, investimentos, custo de empregado, comparador de regime tributário).",
+      "description": "SofIA — agente de IA do NEXT Finance & Business: lança, concilia e analisa a partir dos seus dados reais, com 7 skills (lançamento de extrato, painel, fechamento, cobrança, investimentos, custo de empregado, comparador de regime tributário).",
       "version": "0.2.0",
       "author": { "name": "Paiva Piovesan", "email": "rodrigo@paiva.com.br" },
       "homepage": "https://finance.net.br",

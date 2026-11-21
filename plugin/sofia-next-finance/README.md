@@ -1,8 +1,10 @@
 # SofIA — NEXT Finance & Business
 
+> **English summary.** SofIA is the AI agent of [NEXT Finance & Business](https://finance.net.br), a Brazilian personal and business finance platform. This plugin connects Claude to the hosted NEXT MCP server (`https://mcp.finance.net.br/mcp`, OAuth 2.1 + PKCE — each user signs in to their own NEXT account in the browser) and adds **seven agent skills**: statement import (`lancar-transacoes-extrato`), financial dashboard (`painel-financeiro`), monthly closing (`fechamento-mensal`), overdue-receivables collection (`cobranca-inadimplentes`), investment performance (`investimentos-rentabilidade`), employee cost (`custo-do-empregado`) and tax-regime comparison (`comparador-regime-tributario`). Nothing is written without the user's confirmation. The skills and the rest of this README are in Brazilian Portuguese, the language of the product's users.
+
 **SofIA** é a agente de IA do [NEXT Finance & Business](https://finance.net.br) para gestão financeira de pessoas e empresas: **lança, concilia e analisa** a partir dos seus dados reais, direto no Claude.
 
-Este plugin conecta o Claude ao servidor MCP hospedado do NEXT (`https://mcp.finance.net.br/mcp`) — que expõe 108 ferramentas financeiras (lançamentos, contas a pagar/receber, conciliação bancária, documentos fiscais, contratos, propostas, CRX, Open Finance, análises) — e adiciona **skills** que padronizam os fluxos com mais decisões, para um comportamento previsível e seguro.
+Este plugin conecta o Claude ao servidor MCP hospedado do NEXT (`https://mcp.finance.net.br/mcp`) — que expõe mais de 100 ferramentas financeiras (lançamentos, contas a pagar/receber, conciliação bancária, documentos fiscais, contratos, propostas, CRX, Open Finance, análises) — e adiciona **skills** que padronizam os fluxos com mais decisões, para um comportamento previsível e seguro.
 
 ## O que vem no plugin
 
@@ -11,7 +13,7 @@ Este plugin conecta o Claude ao servidor MCP hospedado do NEXT (`https://mcp.fin
 - **Autenticação:** OAuth 2.1 + PKCE (S256) + Dynamic Client Registration — o login é feito no navegador, pela sua conta NEXT. Nenhuma credencial passa pelo chat.
 - **Multi-carteira:** você escolhe a carteira (pessoal/empresa) a cada sessão.
 
-### Skills
+### Skills (7)
 | Skill | O que faz |
 |---|---|
 | **lancar-transacoes-extrato** | Transforma um extrato (OFX/CSV/PDF ou conexão direta do banco) em lançamentos: lê, deduplica, casa com o previsto (edita) ou cria novo, categoriza e grava — sempre com sua confirmação. Lançamento avulso é o caso simples do mesmo fluxo. |
