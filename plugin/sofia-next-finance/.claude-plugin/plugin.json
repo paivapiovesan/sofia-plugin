@@ -1,7 +1,7 @@
 {
   "name": "sofia-next-finance",
-  "version": "0.2.0",
-  "description": "SofIA — agente de IA do NEXT Finance & Business para gestão financeira de pessoas e empresas: lança, concilia e analisa a partir dos seus dados reais.",
+  "version": "0.2.1",
+  "description": "SofIA, agente do NEXT Finance & Business: consulta, cria, edita e exclui registros financeiros, dá baixa em títulos e envia e-mail de cobrança a clientes, na sua conta NEXT.",
   "author": {
     "name": "Paiva Piovesan",
     "email": "rodrigo@paiva.com.br",
